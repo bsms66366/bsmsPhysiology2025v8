@@ -8,11 +8,6 @@ import {
   ViroMaterials,
 } from "@reactvision/react-viro";
 
-ViroMaterials.createMaterials({
-  boxMaterial: {
-    diffuseColor: "#32CD32",
-  },
-});
 
 interface NoPlaneSceneProps {
   sceneNavigator?: any;
@@ -20,6 +15,15 @@ interface NoPlaneSceneProps {
 
 const NoPlaneScene = (props: NoPlaneSceneProps = {}) => {
   const { sceneNavigator } = props;
+  
+  React.useEffect(() => {
+    ViroMaterials.createMaterials({
+      boxMaterial: {
+        diffuseColor: "#32CD32",
+      },
+    });
+  }, []);
+
   const goBack = () => {
     sceneNavigator.pop();
   };
